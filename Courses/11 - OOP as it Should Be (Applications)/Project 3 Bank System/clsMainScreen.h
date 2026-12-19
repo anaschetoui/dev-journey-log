@@ -7,6 +7,7 @@
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
 #include "clsTransactionsScreen.h"
+#include "clsManageUserScreen.h"
 
 class clsMainScreen : protected clsScreen
 {
@@ -71,7 +72,7 @@ class clsMainScreen : protected clsScreen
 	static void _ManageUsers()
 	{
 		system("CLS");
-		cout << "Manage Users Screen Coming Soon...\n";
+		clsManageUserScreen::ShowManageUsersMenu();
 	}
 
 	static void _Logout()
