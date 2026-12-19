@@ -307,4 +307,18 @@ public:
 		_Balance += Amount;
 		Save();
 	}
+
+	bool Withraw(double Amount)
+	{
+		if (Amount > _Balance)
+			return false;
+		else
+		{
+			_Balance -= Amount;
+			Save();
+			return true;
+		}
+	}
+
+
 };

@@ -2,6 +2,7 @@
 #include "clsScreen.h"
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 #include "clsDepositScreen.h"
+#include "clsWithdrawScreen.h"
 
 
 
@@ -37,7 +38,7 @@ private :
 			 break;
 		case enTransactionMenuOptions::eWithraw:
 			system("CLS");
-			cout << setw(32) << "" << "This option Comming Soon...\n";
+			clsWithdrawScreen::ShowWithrawScreen();
 			_GoBackToTransactionsMenu();
 			break;
 		case enTransactionMenuOptions::eTotalBalances:
