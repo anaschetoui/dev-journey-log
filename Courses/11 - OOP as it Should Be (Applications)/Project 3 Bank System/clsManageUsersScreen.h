@@ -4,6 +4,8 @@
 #include "clsListUsersScreen.h"
 #include "clsAddNewUserScreen.h"
 #include "clsDeleteUserScreen.h"
+#include "clsUpdateUserScreen.h"
+#include "../23 - Find User Screen/clsFindUserScreen.h"
 
 class clsManageUsersScreen: protected clsScreen
 {
@@ -49,12 +51,12 @@ private:
 			break;
 		case enManageUsersMenu::eUpdate:
 			system("cls");
-			cout << setw(32) << left << "" << "Update User Option Coming Soon...";
+			clsUpdateUserScreen::ShowUpdateUserScreen();
 			_GoBackToManageUsersMenu();
 			break;
 		case enManageUsersMenu::eFind:
 			system("cls");
-			cout << setw(32) << left << "" << "Find User Option Coming Soon...";
+			clsFindUserScreen::ShowFindUserScreen();
 			_GoBackToManageUsersMenu();
 			break;
 		case enManageUsersMenu::eMainMenu:
