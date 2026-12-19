@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 #include "clsPerson.h"
 #include "F://Documents/MyCodingJourney/Courses/10 - OOP as it Should Be (Concepts)/17 - Projects/P01 - String Library Project/clsString.h"
 #include <fstream>
