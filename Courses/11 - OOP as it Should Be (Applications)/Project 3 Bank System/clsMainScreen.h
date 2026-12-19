@@ -4,6 +4,7 @@
 #include "clsClientListScreen.h"
 #include "clsAddNewClientScreen.h"
 #include "clsDeleteClientScreen.h"
+#include "clsUpdateClientScreen.h"
 
 class clsMainScreen : protected clsScreen
 {
@@ -49,7 +50,7 @@ class clsMainScreen : protected clsScreen
 	static void _UpdateClient()
 	{
 		system("CLS");
-		cout << "Update Client Screen Coming Soon...\n";
+		clsUpdateClientScreen::ShowUpdateClientScreen();
 	}
 
 	static void _FindClient()
