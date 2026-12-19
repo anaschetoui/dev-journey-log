@@ -2,6 +2,7 @@
 #include "clsScreen.h"
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 #include "clsListUsersScreen.h"
+#include "clsAddNewUserScreen.h"
 
 class clsManageUsersScreen: protected clsScreen
 {
@@ -37,7 +38,7 @@ private:
 			break;
 		case enManageUsersMenu::eAdd:
 			system("CLS");
-			cout << setw(32) << "" << "This option Comming Soon...\n";
+			clsAddNewUserScreen::ShowAddClientScreen();
 			_GoBackToManageUsersMenu();
 			break;
 		case enManageUsersMenu::eDelete:
