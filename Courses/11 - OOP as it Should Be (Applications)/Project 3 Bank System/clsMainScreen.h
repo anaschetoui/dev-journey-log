@@ -3,6 +3,7 @@
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 #include "clsClientListScreen.h"
 #include "clsAddNewClientScreen.h"
+#include "clsDeleteClientScreen.h"
 
 class clsMainScreen : protected clsScreen
 {
@@ -42,7 +43,7 @@ class clsMainScreen : protected clsScreen
 	static void _DeleteClient()
 	{
 		system("CLS");
-		cout << "Delete Client Screen Coming Soon...\n";
+		clsDeleteClientScreen::ShowDeleteClientScreen();
 	}
 
 	static void _UpdateClient()

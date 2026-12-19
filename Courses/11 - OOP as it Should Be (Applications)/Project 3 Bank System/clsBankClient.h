@@ -12,6 +12,7 @@ private:
 	string _AccountNumber = "";
 	string _PINCode = "";
 	double _Balance = 0;
+	bool _MarkedForDalete = false;
 
 	enum enMode
 	{
@@ -47,7 +48,9 @@ private:
 			string Line = "";
 			while (getline(MyFile, Line))
 			{
-				vClients.push_back(_ConvertLineToObject(Line));
+				clsBankClient Client = _ConvertLineToObject(Line);
+		
+				vClients.push_back(Client);
 			}
 			MyFile.close();
 		}
@@ -76,6 +79,7 @@ private:
 			{
 				string Line = _ConvertClientObjectToLine(C);
 
+				if(C._MarkedForDalete==false)
 				MyFile << Line << endl;
 			}
 
@@ -276,4 +280,25 @@ public:
 		return clsBankClient(enMode::AddNewMode, "", "", "", "", AccountNumber, "", 0);
 	}
 
+
+	bool Delete()
+	{
+		vector <clsBankClient> vClients = _LoadClientsDataFromFile();
+
+		for (clsBankClient& C : vClients)
+		{
+			if (_AccountNumber == C.AccountNumber)
+			{
+				C._MarkedForDalete = true;
+				break;
+			}
+		}
+
+		_SaveClientsDataToFile(vClients);
+
+		*this = _GetEmptyClientObject();
+
+		return true;
+
+	}
 };
