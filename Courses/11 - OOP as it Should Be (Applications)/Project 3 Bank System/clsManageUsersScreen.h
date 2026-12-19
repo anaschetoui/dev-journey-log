@@ -3,6 +3,7 @@
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 #include "clsListUsersScreen.h"
 #include "clsAddNewUserScreen.h"
+#include "clsDeleteUserScreen.h"
 
 class clsManageUsersScreen: protected clsScreen
 {
@@ -43,7 +44,7 @@ private:
 			break;
 		case enManageUsersMenu::eDelete:
 			system("CLS");
-			cout << setw(32) << "" << "This option Comming Soon...\n";
+			clsDeleteUserScreen::ShowDeleteUserScreen();
 			_GoBackToManageUsersMenu();
 			break;
 		case enManageUsersMenu::eUpdate:
@@ -69,6 +70,7 @@ public:
 	{
 		system("CLS");
 		_DrawScreenHeader("\Manage Users Screen");
+	
 		cout << setw(32) << left << "" << "================================================\n";
 		cout << setw(32) << left << "" << "\t\Manage Users Menu\n";
 		cout << setw(32) << left << "" << "================================================\n";

@@ -2,6 +2,5 @@ Anas#//#Chetoui#//#anas@example.com#//#0791111111#//#anas#//#1234#//#-1
 Omar#//#Khaled#//#omar@example.com#//#0792222222#//#omar#//#1234#//#7
 Sara#//#Mohammad#//#sara@example.com#//#0793333333#//#sara#//#1234#//#0
 User#//#1#//#user1@ex.com#//#063245326777#//#User#//#user123#//#0
-user2#//#user2#//#user@gmail.com#//#0654332221#//#USer2#//#user123#//#0
 samir#//#zaaim#//#z.zaim@admin.com#//#06533222222#//#samir00#//#samir123#//#-1
 sara#//#sara#//#sara@admin.com#//#06445545454#//#sara01#//#sara123#//#7
