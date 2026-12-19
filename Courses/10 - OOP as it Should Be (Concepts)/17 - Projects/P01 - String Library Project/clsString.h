@@ -273,7 +273,7 @@ public:
 		{
 			sWord = str.substr(0, Pos);
 
-			if (!sWord.empty())
+			//if (!sWord.empty())
 				vString.push_back(sWord);
 
 			str.erase(0, Pos + Separator.length());
