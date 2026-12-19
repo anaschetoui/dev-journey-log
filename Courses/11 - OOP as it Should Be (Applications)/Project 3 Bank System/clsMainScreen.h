@@ -96,7 +96,7 @@ class clsMainScreen : protected clsScreen
 			_GoBackToMainMenu();
 			break;
 
-		case enMenuOptions::eDelteClient:
+		case enMenuOptions::eDeleteClient:
 			_DeleteClient();
 			_GoBackToMainMenu();
 			break;
@@ -116,7 +116,7 @@ class clsMainScreen : protected clsScreen
 			_GoBackToMainMenu();
 			break;
 
-		case enMenuOptions::eMangeUsers:
+		case enMenuOptions::eManageUsers:
 			_ManageUsers();
 			_GoBackToMainMenu();
 			break;
