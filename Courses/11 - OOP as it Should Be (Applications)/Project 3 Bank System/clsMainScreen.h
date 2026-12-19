@@ -2,6 +2,7 @@
 #include "clsScreen.h"
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 #include "clsClientListScreen.h"
+#include "clsAddNewClientScreen.h"
 
 class clsMainScreen : protected clsScreen
 {
@@ -21,7 +22,7 @@ class clsMainScreen : protected clsScreen
 
 	static void _GoBackToMainMenu()
 	{
-		cout << "\nPress Any Key to go Back to the Main Menu...";
+		cout << "\n\t\t\t\t" << "Press Any Key to go Back to the Main Menu...";
 		system("pause > 0");
 		ShowMainMenu();
 	}
@@ -35,7 +36,7 @@ class clsMainScreen : protected clsScreen
 	static void _AddNewClient()
 	{
 		system("CLS");
-		cout << "Add New Client Screen Coming Soon...\n";
+		clsAddNewClientScreen::ShowAddClientScreen();
 	}
 
 	static void _DeleteClient()

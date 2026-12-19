@@ -1,10 +1,9 @@
 #pragma once
 #include <iostream>
-#include "clsPerson.h"
 #include <vector>
 #include <fstream>
-#include "F:/Documents/MyCodingJourney/Courses/10 - OOP as it Should Be (Concepts)/17 - Projects/P01 - String Library Project/clsString.h"
-using namespace std;
+#include "clsPerson.h"
+#include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 
 class clsBankClient : public clsPerson
 {
@@ -17,46 +16,105 @@ private:
 	enum enMode
 	{
 		EmptyMode = 0,
-		UpdateMode = 1
+		UpdateMode = 1,
+		AddNewMode = 2
 	};
 
-	enMode _Mode = enMode::EmptyMode;
+	enMode _Mode;
 
+	static clsBankClient _ConvertLineToObject(string Line, string Separator = "#//#")
+	{
+		vector <string> Client = clsString::vSplitString(Line, Separator);
+
+		return clsBankClient(enMode::UpdateMode, Client[0], Client[1], Client[2], Client[3],
+			Client[4], Client[5], stod(Client[6]));
+	}
 
 	static clsBankClient _GetEmptyClientObject()
 	{
 		return clsBankClient(enMode::EmptyMode, "", "", "", "", "", "", 0);
 	}
 
-	static clsBankClient _LoadClientsDataFromFile(string Line)
-	{
-		vector <string> vClients = clsString::vSplitString(Line, "#//#");
-
-
-		return clsBankClient(enMode::UpdateMode, vClients[0], vClients[1], vClients[2], vClients[3],
-			vClients[4], vClients[5], stod(vClients[6]));
-	}
-
-	string _ConverClientObjectToLine(clsBankClient Client, string Seperator)
-	{
-		return Client.FirstName + Seperator +
-			Client.LastName + Seperator +
-			Client.Email + Seperator +
-			Client.Phone + Seperator +
-			Client.AccountNumber + Seperator +
-			Client.PINCode + Seperator +
-			to_string(Client.Balance);
-	}
-
-	void _SaveClientsDataToFile()
+	static vector <clsBankClient> _LoadClientsDataFromFile()
 	{
 		fstream MyFile;
+		MyFile.open("Clients.txt", ios::in);
 
+		vector <clsBankClient> vClients;
+
+		if (MyFile.is_open())
+		{
+			string Line = "";
+			while (getline(MyFile, Line))
+			{
+				vClients.push_back(_ConvertLineToObject(Line));
+			}
+			MyFile.close();
+		}
+
+		return vClients;
+	}
+
+	static string _ConvertClientObjectToLine(clsBankClient Client, string Seperator = "#//#")
+	{
+
+		return Client.FirstName + Seperator + Client.LastName + Seperator +
+			Client.Email + Seperator + Client.Phone + Seperator +
+			Client.AccountNumber + Seperator +
+			Client.PINCode + Seperator + to_string(Client.Balance);
+	}
+
+
+	static void _SaveClientsDataToFile(vector <clsBankClient> vClients)
+	{
+		fstream MyFile;
 		MyFile.open("Clients.txt", ios::out);
 
 		if (MyFile.is_open())
 		{
+			for (clsBankClient& C : vClients)
+			{
+				string Line = _ConvertClientObjectToLine(C);
 
+				MyFile << Line << endl;
+			}
+
+			MyFile.close();
+		}
+	}
+
+	void _Update()
+	{
+		vector <clsBankClient> vClients = _LoadClientsDataFromFile();
+
+		for (clsBankClient& C : vClients)
+			if (C.AccountNumber == AccountNumber)
+			{
+				C = *this;
+				break;
+			}
+
+
+		_SaveClientsDataToFile(vClients);
+
+	}
+
+	void _AddNew()
+	{
+		_AddDataLineToFile(_ConvertClientObjectToLine(*this));
+	}
+
+	void _AddDataLineToFile(string Line)
+	{
+		fstream MyFile;
+
+		MyFile.open("Clients.txt", ios::app);
+
+		if (MyFile.is_open())
+		{
+			MyFile << Line << endl;
+
+			MyFile.close();
 		}
 	}
 
@@ -68,8 +126,9 @@ public:
 	{
 		_Mode = Mode;
 		_AccountNumber = AccountNumber;
-		_PINCode = PINCode;
 		_Balance = Balance;
+		_PINCode = PINCode;
+
 	}
 
 	string GetAccountNumber()
@@ -78,6 +137,20 @@ public:
 	}
 
 	__declspec(property(get = GetAccountNumber)) string AccountNumber;
+
+	void SetBalance(double Balance)
+	{
+		_Balance = Balance;
+
+	}
+
+	double GetBalance()
+	{
+		return _Balance;
+	}
+
+	__declspec(property(get = GetBalance, put = SetBalance))  double Balance;
+
 
 	void SetPINCode(string PINCode)
 	{
@@ -91,38 +164,12 @@ public:
 
 	__declspec(property(get = GetPINCode, put = SetPINCode)) string PINCode;
 
-	void SetBalance(double Balance)
-	{
-		_Balance = Balance;
-	}
-
-	double GetBalance()
-	{
-		return _Balance;
-	}
-
-	__declspec(property(get = GetBalance, put = SetBalance)) double Balance;
-
-
-	bool isEmpty()
+	bool IsEmpty()
 	{
 		return _Mode == enMode::EmptyMode;
 	}
 
-	void Print()
-	{
-		cout << "\tClient Card\n";
-		cout << "----------------------------\n";
-		cout << "First Name : " << FirstName << '\n';
-		cout << "Last Name  : " << LastName << '\n';
-		cout << "Full Name  : " << FullName() << '\n';
-		cout << "Acc. Number: " << AccountNumber << '\n';
-		cout << "Email      : " << Email << '\n';
-		cout << "Phone      : " << Phone << '\n';
-		cout << "PIN Code   : " << PINCode << '\n';
-		cout << "Balance    : " << Balance << '\n';
-		cout << "----------------------------\n";
-	}
+	
 
 	static clsBankClient Find(string AccountNumber)
 	{
@@ -135,71 +182,98 @@ public:
 			string Line = "";
 			while (getline(MyFile, Line))
 			{
-				clsBankClient Client = _LoadClientsDataFromFile(Line);
+				clsBankClient Client = _ConvertLineToObject(Line);
+
 				if (Client.AccountNumber == AccountNumber)
 				{
 					MyFile.close();
 					return Client;
 				}
 			}
-
 			MyFile.close();
 		}
 
 		return _GetEmptyClientObject();
-
 	}
 
 	static clsBankClient Find(string AccountNumber, string PINCode)
 	{
-		clsBankClient Client = Find(AccountNumber);
-
-		if (!Client.isEmpty())
-		{
-			if (Client.PINCode == PINCode)
-				return Client;
-		}
-
-		return _GetEmptyClientObject();
-	}
-
-
-	static bool IsClientExist(string AccountNumber)
-	{
-		clsBankClient Client = clsBankClient::Find(AccountNumber);
-
-		return (!Client.isEmpty());
-	}
-
-	enum enSaveResults
-	{
-		svFaildEmptyObject = 0,
-		svSucceeded = 1
-	};
-
-	static vector <clsBankClient> GetClientList()
-	{
 		fstream MyFile;
-		vector <clsBankClient> vClients;
 
 		MyFile.open("Clients.txt", ios::in);
 
 		if (MyFile.is_open())
 		{
 			string Line = "";
+
 			while (getline(MyFile, Line))
 			{
-				clsBankClient Client = _LoadClientsDataFromFile(Line);
+				clsBankClient Client = _ConvertLineToObject(Line);
 
-				vClients.push_back(Client);
+				if (Client.AccountNumber == AccountNumber && Client._PINCode == PINCode)
+				{
+					MyFile.close();
+					return Client;
+				}
 
 			}
-
 			MyFile.close();
 
-			
 		}
 
-		return vClients;
+		return _GetEmptyClientObject();
 	}
+
+	static bool IsClientExist(string AccountNumber)
+	{
+		clsBankClient Client = clsBankClient::Find(AccountNumber);
+
+		return (!Client.IsEmpty());
+	}
+
+
+	enum enSaveResults
+	{
+		svFailedEmptyObject = 0,
+		svSucceeded = 1,
+		svFailedAccountNumberExists = 3
+	};
+
+
+	enSaveResults Save()
+	{
+		switch (_Mode)
+		{
+		case enMode::EmptyMode:
+			return enSaveResults::svFailedEmptyObject;
+			break;
+		case enMode::UpdateMode:
+			_Update();
+			return enSaveResults::svSucceeded;
+			break;
+
+		case enMode::AddNewMode:
+			if (IsClientExist(AccountNumber))
+				return enSaveResults::svFailedAccountNumberExists;
+			else
+			{
+				_AddNew();
+				_Mode = enMode::UpdateMode;
+				return enSaveResults::svSucceeded;
+			}
+
+			break;
+		}
+	}
+
+	static vector <clsBankClient> GetClientList()
+	{
+		return _LoadClientsDataFromFile();
+	}
+
+	static clsBankClient GetAddNewClientObject(string AccountNumber)
+	{
+		return clsBankClient(enMode::AddNewMode, "", "", "", "", AccountNumber, "", 0);
+	}
+
 };
