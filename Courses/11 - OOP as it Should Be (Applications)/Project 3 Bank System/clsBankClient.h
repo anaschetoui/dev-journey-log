@@ -301,4 +301,10 @@ public:
 		return true;
 
 	}
+
+	void Deposit(double Amount)
+	{
+		_Balance += Amount;
+		Save();
+	}
 };
