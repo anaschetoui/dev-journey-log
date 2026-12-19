@@ -18,6 +18,7 @@ private :
 			"| " <<left<<setw(12) << Client.Balance << "|\n";
 
 	}
+
 public:
 
 	static void ShowClientsList()
