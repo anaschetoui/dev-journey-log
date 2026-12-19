@@ -24,3 +24,6 @@ Release/
 
 # Accidental output files
 0
+*.filters
+*.mp4
+CppProperties.json
