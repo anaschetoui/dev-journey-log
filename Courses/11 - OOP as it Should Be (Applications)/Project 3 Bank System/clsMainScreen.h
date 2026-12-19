@@ -8,14 +8,15 @@
 #include "clsFindClientScreen.h"
 #include "clsTransactionsScreen.h"
 #include "clsManageUsersScreen.h"
+#include "Global.h"
 
 class clsMainScreen : protected clsScreen
 {
 
 	enum enMenuOptions
 	{
-		eListClients = 1, eAddNewClient = 2, eDelteClient = 3, eUpdateClient = 4,
-		eFindClient = 5, eTransactions = 6, eMangeUsers = 7, eExit = 8
+		eListClients = 1, eAddNewClient = 2, eDeleteClient = 3, eUpdateClient = 4,
+		eFindClient = 5, eTransactions = 6, eManageUsers = 7, eExit = 8
 	};
 
 
@@ -78,7 +79,7 @@ class clsMainScreen : protected clsScreen
 	static void _Logout()
 	{
 		system("CLS");
-		cout << "The program End.\n";
+		CurrentUser = clsUser::Find("", "");
 	}
 
 	static void _PerfromMainMenueOption(enMenuOptions Menu)
