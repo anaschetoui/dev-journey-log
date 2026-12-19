@@ -24,7 +24,7 @@ public:
 
 	static void ShowFindClientScreen()
 	{
-		_DrawScreenHeader(" Find Screen");
+		_DrawScreenHeader(" Find Client");
 
 		cout << "\t\t\t\t\t" << "Enter Account Number: ";
 		string AccountNumber = clsInputValidate::ReadString();
