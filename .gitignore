@@ -1,0 +1,26 @@
+﻿# Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.ipch
+*.db
+
+# Build output
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Visual Studio project files (source code only in this repo)
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.lnk
+
+# Accidental output files
+0
