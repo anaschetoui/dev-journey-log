@@ -320,5 +320,14 @@ public:
 		}
 	}
 
+	static double TotalBalances()
+	{
+		vector <clsBankClient> vClients = _LoadClientsDataFromFile();
+		double Total = 0;
 
+		for (clsBankClient Client : vClients)
+			Total += Client.Balance;
+		
+		return Total;
+	}
 };
