@@ -5,7 +5,7 @@
 #include "clsAddNewUserScreen.h"
 #include "clsDeleteUserScreen.h"
 #include "clsUpdateUserScreen.h"
-#include "../23 - Find User Screen/clsFindUserScreen.h"
+#include "clsFindUserScreen.h"
 
 class clsManageUsersScreen: protected clsScreen
 {
