@@ -70,6 +70,9 @@ public:
 
 	static void ShowManageUsersMenuScreen()
 	{
+		if (!CheckAccessRight(clsUser::pManageUsers))
+			return;
+
 		system("CLS");
 		_DrawScreenHeader("\Manage Users Screen");
 	

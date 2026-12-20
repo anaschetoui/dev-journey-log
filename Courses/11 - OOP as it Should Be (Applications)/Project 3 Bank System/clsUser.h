@@ -317,7 +317,18 @@ public :
 
 	}
 
-	
+	bool CheckAccessPermission(enPermissions Permission)
+	{
+		if (this->Permissions == enPermissions::pAll)
+			return true;
+
+		if ((this->Permissions & Permission) == Permission)
+			return true;
+
+		else
+			return false;
+
+	}
 
 
 };

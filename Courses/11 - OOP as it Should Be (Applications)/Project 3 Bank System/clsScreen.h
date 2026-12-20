@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <iomanip>
+#include "Global.h"
 using namespace std;
 
 
@@ -18,5 +19,16 @@ protected:
 		cout << setw(37) << left << "" << "______________________________________\n\n";
 		
 		
+	}
+
+	static bool CheckAccessRight(clsUser::enPermissions Permission)
+	{
+		if (!CurrentUser.CheckAccessPermission(Permission))
+		{
+			_DrawScreenHeader("   Access Denied!","Contact your Admin.");
+			return false;
+		}
+		else
+			return true;
 	}
 };

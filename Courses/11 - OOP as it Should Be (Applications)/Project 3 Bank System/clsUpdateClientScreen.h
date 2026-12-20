@@ -52,6 +52,9 @@ public:
 
 	static void ShowUpdateClientScreen()
 	{
+		if (!CheckAccessRight(clsUser::pUpdateClient))
+			return;
+
 		_DrawScreenHeader("   Update Client");
 		cout << "\t\t\t\t\t" << "Enter Account Number: ";
 		string AccountNumber = clsInputValidate::ReadString();

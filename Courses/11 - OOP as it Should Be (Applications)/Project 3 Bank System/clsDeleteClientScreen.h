@@ -25,6 +25,9 @@ public:
 
 	static void ShowDeleteClientScreen()
 	{
+		if (!CheckAccessRight(clsUser::pDeleteClient))
+			return;
+
 		_DrawScreenHeader("\t Delete Client");
 
 		cout << "\t\t\t\t\t" << "Enter Account Number: ";

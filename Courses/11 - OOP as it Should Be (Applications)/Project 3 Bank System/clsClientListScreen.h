@@ -23,6 +23,9 @@ public:
 
 	static void ShowClientsList()
 	{
+		if (!CheckAccessRight(clsUser::pShowClients))
+			return;
+
 		vector <clsBankClient> vClients = clsBankClient::GetClientList();
 
 		string Title = "Client List Screen";

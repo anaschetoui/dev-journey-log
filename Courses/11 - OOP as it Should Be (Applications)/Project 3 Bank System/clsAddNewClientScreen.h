@@ -51,6 +51,8 @@ public:
 
 	static void ShowAddClientScreen()
 	{
+		if (!CheckAccessRight(clsUser::pAddClient))
+			return;
 
 		_DrawScreenHeader("   Add New Client");
 		cout << "\t\t\t\t\t" << "Enter Account Number: ";

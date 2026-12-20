@@ -59,6 +59,9 @@ public:
 	
 	static void ShowTransactionsScreen()
 	{
+		if (!CheckAccessRight(clsUser::pTransactions))
+			return;
+
 		system("CLS");
 		_DrawScreenHeader("\tTrasnsactions");
 		cout << setw(32) << left << "" << "================================================\n";
