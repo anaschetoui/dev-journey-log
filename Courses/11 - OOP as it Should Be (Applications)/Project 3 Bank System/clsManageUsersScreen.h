@@ -86,7 +86,7 @@ public:
 		cout << setw(37) << left << "" << "[5] Find User.\n";
 		cout << setw(37) << left << "" << "[6] Main Menu.\n";
 		cout << setw(32) << left << "" << "================================================\n";
-		cout << setw(32) << left << "" << "Choose what do you want to do [1 to 4]: ";
+		cout << setw(32) << left << "" << "Choose what do you want to do [1 to 6]: ";
 
 		_PerformManageUsersMenu((enManageUsersMenu)clsInputValidate::ReadShortNumberBetween(1, 6));
 	}

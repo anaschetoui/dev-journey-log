@@ -3,6 +3,7 @@
 #include <string>
 #include <iomanip>
 #include "Global.h"
+#include "F:/Documents/MyCodingJourney/Courses/10 - OOP as it Should Be (Concepts)/17 - Projects/P02 - Date Library Project/clsDate.h"
 using namespace std;
 
 
@@ -17,6 +18,9 @@ protected:
 		if (SubTitle != "")
 			cout << setw(37) << left << "" << "\t        " << SubTitle << endl;
 		cout << setw(37) << left << "" << "______________________________________\n\n";
+		cout << setw(39) << left << "" << "User: " << CurrentUser.UserName <<'\n';
+		clsDate Date;
+		cout << setw(39) << left << "" << "Date: " << clsDate::FormatDate(Date) << "\n\n";
 		
 		
 	}
