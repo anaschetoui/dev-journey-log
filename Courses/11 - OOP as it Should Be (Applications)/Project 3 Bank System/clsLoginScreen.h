@@ -7,20 +7,30 @@
 
 class clsLoginScreen : protected clsScreen
 {
+	
+
 private:
 
-	static void _Login()
+	static bool _Login()
 	{
+		
 		bool LoginFailed = false;
 
 		string Username = "",
-			   Password = "";
+			Password = "";
+
+		short Counter = 3;
 
 		do
 		{
 			if (LoginFailed)
-				cout << "\t\t\t\t\t" << "Invalid Username/Password!\n\n";
-			
+			{
+				Counter--;
+				cout << "\n\t\t\t\t\t" << "Invalid Username/Password!\n\n";
+				cout << "\t\t\t\t\t" << "You have " << Counter << " Trial(s) To login.\n\n";
+				
+			}
+
 			cout << "\t\t\t\t\t" << "Enter Username: ";
 			Username = clsInputValidate::ReadString();
 
@@ -31,19 +41,34 @@ private:
 
 			LoginFailed = CurrentUser.isEmpty();
 
-			
-		} while (LoginFailed);
+		} while (LoginFailed && Counter >1);
 
-		clsMainScreen::ShowMainMenu();
+		if (!LoginFailed)
+		{
+			clsMainScreen::ShowMainMenu();
+			return true;
+		}
+		else 
+		{
+			system("cls");
+			_DrawScreenHeader(" Login Screen");
+			cout << "\t\t\t\t\t" << "You are Locked after 3 Trials\n\n";
+			
+			return false;
+		}
 	}
 
 public:
 
-	static void ShowLoginScreen()
+	
+
+	static bool ShowLoginScreen()
 	{
+	
 		system("cls");
 		_DrawScreenHeader(" Login Screen");
-		_Login();
+		return _Login();
+		
 	}
 
 };
