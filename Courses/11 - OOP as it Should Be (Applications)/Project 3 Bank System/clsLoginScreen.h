@@ -45,6 +45,7 @@ private:
 
 		if (!LoginFailed)
 		{
+			CurrentUser.SaveLogFile();
 			clsMainScreen::ShowMainMenu();
 			return true;
 		}

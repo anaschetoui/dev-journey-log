@@ -74,10 +74,10 @@ public:
 			return;
 
 		system("CLS");
-		_DrawScreenHeader("\Manage Users Screen");
+		_DrawScreenHeader("Manage Users Screen");
 	
 		cout << setw(32) << left << "" << "================================================\n";
-		cout << setw(32) << left << "" << "\t\Manage Users Menu\n";
+		cout << setw(32) << left << "" << "\tManage Users Menu\n";
 		cout << setw(32) << left << "" << "================================================\n";
 		cout << setw(37) << left << "" << "[1] List Users.\n";
 		cout << setw(37) << left << "" << "[2] Add New User.\n";

@@ -3,6 +3,7 @@
 #include "clsPerson.h"
 #include "F://Documents/MyCodingJourney/Courses/10 - OOP as it Should Be (Concepts)/17 - Projects/P01 - String Library Project/clsString.h"
 #include <fstream>
+#include "F:/Documents/MyCodingJourney/Courses/10 - OOP as it Should Be (Concepts)/17 - Projects/P02 - Date Library Project/clsDate.h"
 
 class clsUser : public clsPerson
 {
@@ -59,6 +60,7 @@ private:
 			User.UserName + Seperator +
 			User.Password + Seperator + to_string(User.Permissions);
 	}
+
 
 
 	static clsUser _ConvertLineToObject(string Line, string Separator = "#//#")
@@ -121,6 +123,16 @@ private:
 
 			MyFile.close();
 		}
+	}
+
+	 string _ConvertToLogLine( string Seperator = "#//#")
+	{
+		
+
+		return clsDate::GetSystemTime() + Seperator +
+			UserName + Seperator +
+			Password + Seperator +
+			to_string(Permissions);
 	}
 
 public :
@@ -330,6 +342,20 @@ public :
 
 	}
 
+	 void SaveLogFile()
+	{
+		fstream MyFile;
 
+		MyFile.open("LoginRegister.txt", ios::app);
+
+		if (MyFile.is_open())
+		{
+			string Line = _ConvertToLogLine();
+
+			MyFile << Line << endl;
+			
+			MyFile.close();
+		}
+	}
 };
 
