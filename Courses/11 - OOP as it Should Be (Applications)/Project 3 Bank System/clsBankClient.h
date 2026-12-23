@@ -330,4 +330,14 @@ public:
 		
 		return Total;
 	}
+
+	bool Transfer(double Amount, clsBankClient &DestinationAccount)
+	{
+		if (Amount > Balance)
+			return false;
+
+		Withraw(Amount);
+		DestinationAccount.Deposit(Amount);
+		return true;
+	}
 };
