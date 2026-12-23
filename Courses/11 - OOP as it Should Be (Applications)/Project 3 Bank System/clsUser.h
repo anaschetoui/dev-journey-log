@@ -135,6 +135,23 @@ private:
 			to_string(Permissions);
 	}
 
+	 struct stLoginRecord;
+
+	 static stLoginRecord _ConvertLogToRecord(string Line, string Separator = "#//#")
+	 {
+		 vector <string> vRecord = clsString::vSplitString(Line, Separator);
+
+		 stLoginRecord vRecordLog;
+
+		 vRecordLog.Time = vRecord[0];
+		 vRecordLog.Username = vRecord[1];
+		 vRecordLog.Password = vRecord[2];
+		 vRecordLog.Permissions = stoi(vRecord[3]);
+
+		 return vRecordLog;
+
+	 }
+
 public :
 
 	enum enPermissions
@@ -357,5 +374,38 @@ public :
 			MyFile.close();
 		}
 	}
+
+	 struct stLoginRecord
+	 {
+		 string Time = "",
+			 Username = "",
+			 Password = "";
+		 int Permissions = 0;
+	 };
+
+
+	 static vector <stLoginRecord> GetLoginRegisterList()
+	 {
+		 vector <stLoginRecord> vRecord;
+
+		 fstream MyFile;
+
+		 MyFile.open("LoginRegister.txt", ios::in);
+
+		 if (MyFile.is_open())
+		 {
+			 string Line;
+
+			 while (getline(MyFile, Line))
+				 vRecord.push_back(_ConvertLogToRecord(Line));
+
+			 MyFile.close();
+		 }
+
+		 return vRecord;
+	 }
+
+
+
 };
 

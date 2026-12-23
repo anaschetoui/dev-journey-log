@@ -8,6 +8,7 @@
 #include "clsFindClientScreen.h"
 #include "clsTransactionsScreen.h"
 #include "clsManageUsersScreen.h"
+#include "clsLoginRegisterScreen.h"
 #include "Global.h"
 
 class clsMainScreen : protected clsScreen
@@ -16,14 +17,14 @@ class clsMainScreen : protected clsScreen
 	enum enMenuOptions
 	{
 		eListClients = 1, eAddNewClient = 2, eDeleteClient = 3, eUpdateClient = 4,
-		eFindClient = 5, eTransactions = 6, eManageUsers = 7, eExit = 8
+		eFindClient = 5, eTransactions = 6, eManageUsers = 7, eLoginRigster = 8, eExit = 9
 	};
 
 
 	static short _ReadMenuOption()
 	{
 
-		return clsInputValidate::ReadShortNumberBetween(1, 8, "\t\t\t\tInvalid Number, Enter a Number between [1 to 8]: ");
+		return clsInputValidate::ReadShortNumberBetween(1, 9, "\t\t\t\tInvalid Number, Enter a Number between [1 to 9]: ");
 	}
 
 	static void _GoBackToMainMenu()
@@ -76,6 +77,13 @@ class clsMainScreen : protected clsScreen
 		clsManageUsersScreen::ShowManageUsersMenuScreen();
 	}
 
+	static void _ShoweLoginRigster()
+	{
+		system("CLS");
+		clsLoginRegisterScreen::ShoweLoginRigsterScreen();
+
+	}
+
 	static void _Logout()
 	{
 		system("CLS");
@@ -121,6 +129,11 @@ class clsMainScreen : protected clsScreen
 			_GoBackToMainMenu();
 			break;
 
+		case enMenuOptions::eLoginRigster:
+			_ShoweLoginRigster();
+			_GoBackToMainMenu();
+			break;
+
 		case enMenuOptions::eExit:
 			_Logout();
 			break;
@@ -149,9 +162,10 @@ public:
 		cout << setw(37) << left << "" << "[5] Find Client.\n";
 		cout << setw(37) << left << "" << "[6] Transactions\n";
 		cout << setw(37) << left << "" << "[7] Manage Users.\n";
-		cout << setw(37) << left << "" << "[8] Logout.\n";
+		cout << setw(37) << left << "" << "[8] Login Rigster.\n";
+		cout << setw(37) << left << "" << "[9] Logout.\n";
 		cout << setw(32) << left << "" << "================================================\n";
-		cout << setw(32) << left << "" << "Choose what do you want to do [1 to 8]: ";
+		cout << setw(32) << left << "" << "Choose what do you want to do [1 to 9]: ";
 		short Option = _ReadMenuOption();
 
 		_PerfromMainMenueOption(enMenuOptions(Option));
