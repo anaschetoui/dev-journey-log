@@ -14,6 +14,9 @@ private:
 	short _Day = 0;
 	short _Month = 0;
 	short _Year = 0;
+	short _Hour = 0;
+	short _Minute = 0;
+	short _Second = 0;
 
 public:
 
@@ -68,6 +71,9 @@ public:
 		_Day = Now.tm_mday;
 		_Month = Now.tm_mon + 1;
 		_Year = Now.tm_year + 1900;
+		_Hour = Now.tm_hour;
+		_Minute = Now.tm_min;
+		_Second = Now.tm_sec;
 	}
 
 	clsDate(string Date)
@@ -98,21 +104,23 @@ public:
 		return (Year % 400 == 0 || (Year % 100 != 0 && Year % 4 == 0));
 	}
 
-	static clsDate GetSystemDate()
+	static string GetSystemTime()
 	{
 		time_t t = time(0);
 		tm Now;
 		localtime_s(&Now, &t);
 
-		short Day,
-			Month,
-			Year;
 
-		Day = Now.tm_mday;
-		Month = Now.tm_mon + 1;
-		Year = Now.tm_year + 1900;
+		short Day = Now.tm_mday,
+			Month = Now.tm_mon + 1,
+			Year = Now.tm_year + 1900,
+			Hour = Now.tm_hour,
+			Minute = Now.tm_min,
+			Second = Now.tm_sec;
 
-		return clsDate(Day, Month, Year);
+
+		return  to_string(Day)+ '/' + to_string(Month) + '/' + to_string(Year) 
+			+" - " + to_string(Hour) + ':' + to_string(Minute) + ':' + to_string(Second);
 	}
 
 	bool isLeapYear()
@@ -1037,7 +1045,7 @@ public:
 		return IsValidDate(*this);
 	}
 
-	static string FormatDate(clsDate& Date, string Format = "dd/mm/yyyy")
+	static string FormatDate(clsDate Date, string Format = "dd/mm/yyyy")
 	{
 		string FormattedDate = Format;
 
@@ -1054,5 +1062,6 @@ public:
 	{
 		return FormatDate(*this, Format);
 	}
+
 
 };
