@@ -82,6 +82,11 @@ private:
 		if (Answer == 'Y' || Answer == 'y')
 			Permissions += clsUser::pManageUsers;
 
+		cout << "\t\t\t\t" << "Show Login Register (Y/N): ";
+		cin >> Answer;
+		if (Answer == 'Y' || Answer == 'y')
+			Permissions += clsUser::pLoginRegister;
+
 		return Permissions;
 
 	}

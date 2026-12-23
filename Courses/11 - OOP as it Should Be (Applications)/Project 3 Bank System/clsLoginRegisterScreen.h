@@ -2,6 +2,7 @@
 #include "clsScreen.h"
 #include "clsUser.h"
 
+
 class clsLoginRegisterScreen :protected clsScreen
 {
 private:
@@ -20,6 +21,10 @@ public:
 
 	static void ShoweLoginRigsterScreen()
 	{
+		if (!CheckAccessRight(clsUser::pLoginRegister))
+			return;
+
+		
 		vector <clsUser::stLoginRecord>  vRecord = clsUser::GetLoginRegisterList();
 
 		string Title = "Login Register List Screen";
