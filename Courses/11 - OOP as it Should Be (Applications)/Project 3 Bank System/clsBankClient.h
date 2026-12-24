@@ -4,6 +4,8 @@
 #include <fstream>
 #include "clsPerson.h"
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
+#include "F:\Documents\MyCodingJourney\Courses\10 - OOP as it Should Be (Concepts)\17 - Projects\P02 - Date Library Project\clsDate.h"
+#include "Global.h"
 
 class clsBankClient : public clsPerson
 {
@@ -120,6 +122,19 @@ private:
 
 			MyFile.close();
 		}
+	}
+
+	string _ConvertToLogLine(clsBankClient Client2,double Amount, string Seperator = "#//#")
+	{
+		
+		return clsDate::GetSystemTime() + Seperator +
+			AccountNumber + Seperator +
+			Client2.AccountNumber + Seperator +
+			to_string(Amount) + Seperator +
+			to_string(Balance) + Seperator +
+			to_string(Client2.Balance) + Seperator +
+			CurrentUser.UserName;
+			
 	}
 
 public:
@@ -339,5 +354,21 @@ public:
 		Withraw(Amount);
 		DestinationAccount.Deposit(Amount);
 		return true;
+	}
+
+	void SaveTransactionsLog(clsBankClient Client2, double Amount)
+	{
+		fstream MyFile;
+
+		MyFile.open("TransactionsLog.txt", ios::app);
+
+		if (MyFile.is_open())
+		{
+			string Line = _ConvertToLogLine(Client2,Amount);
+
+			MyFile << Line << endl;
+
+			MyFile.close();
+		}
 	}
 };

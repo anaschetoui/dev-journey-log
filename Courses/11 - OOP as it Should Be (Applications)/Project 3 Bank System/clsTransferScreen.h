@@ -87,7 +87,7 @@ public:
 				system("CLS");
 				_DrawScreenHeader(" Transfer Screen");
 				cout << "\t\t\t\t\t" << "Transer done successfully\n";
-
+				Client1.SaveTransactionsLog(Client2, Amount);
 				_PrintCard(Client1);
 				_PrintCard(Client2);
 
