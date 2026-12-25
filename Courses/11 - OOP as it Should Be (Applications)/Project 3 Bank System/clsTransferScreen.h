@@ -82,12 +82,11 @@ public:
 
 		if (Answer == 'Y' || Answer == 'y')
 		{
-			if (Client1.Transfer(Amount,Client2))
+			if (Client1.Transfer(Amount,Client2,CurrentUser.UserName))
 			{
 				system("CLS");
 				_DrawScreenHeader(" Transfer Screen");
 				cout << "\t\t\t\t\t" << "Transer done successfully\n";
-				Client1.SaveTransactionsLog(Client2, Amount);
 				_PrintCard(Client1);
 				_PrintCard(Client2);
 

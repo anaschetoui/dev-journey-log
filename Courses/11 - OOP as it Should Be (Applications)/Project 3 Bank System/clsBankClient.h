@@ -5,7 +5,6 @@
 #include "clsPerson.h"
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 #include "F:\Documents\MyCodingJourney\Courses\10 - OOP as it Should Be (Concepts)\17 - Projects\P02 - Date Library Project\clsDate.h"
-#include "Global.h"
 
 class clsBankClient : public clsPerson
 {
@@ -124,17 +123,33 @@ private:
 		}
 	}
 
-	string _ConvertToLogLine(clsBankClient Client2,double Amount, string Seperator = "#//#")
+	string _PrepareTransferLogRecord(clsBankClient DestinationAccount,double Amount, string Usename,string Seperator = "#//#")
 	{
 		
 		return clsDate::GetSystemTime() + Seperator +
 			AccountNumber + Seperator +
-			Client2.AccountNumber + Seperator +
+			DestinationAccount.AccountNumber + Seperator +
 			to_string(Amount) + Seperator +
 			to_string(Balance) + Seperator +
-			to_string(Client2.Balance) + Seperator +
-			CurrentUser.UserName;
+			to_string(DestinationAccount.Balance) + Seperator +
+			Usename;
 			
+	}
+
+	void _RegisterTransactionsLog(clsBankClient DestinationAccount, double Amount, string Username)
+	{
+		fstream MyFile;
+
+		MyFile.open("TransactionsLog.txt", ios::app);
+
+		if (MyFile.is_open())
+		{
+			string Line = _PrepareTransferLogRecord(DestinationAccount, Amount, Username);
+
+			MyFile << Line << endl;
+
+			MyFile.close();
+		}
 	}
 
 public:
@@ -346,29 +361,16 @@ public:
 		return Total;
 	}
 
-	bool Transfer(double Amount, clsBankClient &DestinationAccount)
+	bool Transfer(double Amount, clsBankClient &DestinationAccount, string Username)
 	{
 		if (Amount > Balance)
 			return false;
 
 		Withraw(Amount);
 		DestinationAccount.Deposit(Amount);
+		_RegisterTransactionsLog(DestinationAccount, Amount, Username);
 		return true;
 	}
 
-	void SaveTransactionsLog(clsBankClient Client2, double Amount)
-	{
-		fstream MyFile;
-
-		MyFile.open("TransactionsLog.txt", ios::app);
-
-		if (MyFile.is_open())
-		{
-			string Line = _ConvertToLogLine(Client2,Amount);
-
-			MyFile << Line << endl;
-
-			MyFile.close();
-		}
-	}
+	
 };
