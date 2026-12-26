@@ -5,7 +5,9 @@
 #include "clsWithdrawScreen.h"
 #include "clsTotalBalancesScreen.h"
 #include "clsTransferScreen.h"
+#include "clsTransferLogScreen.h"
 #include "clsMainScreen.h"
+
 
 
 
@@ -20,7 +22,8 @@ private :
 		eWithraw = 2,
 		eTotalBalances = 3,
 		eTransfer = 4,
-		eMainMenu = 5
+		eTransferLog = 5,
+		eMainMenu = 6
 
 	};
 
@@ -56,6 +59,11 @@ private :
 			clsTransferScreen::ShowTransferScreen();
 			_GoBackToTransactionsMenu();
 			break;
+		case enTransactionMenuOptions::eTransferLog:
+			system("CLS");
+			clsTransferLogScreen::ShowTransferLogScreen();
+			_GoBackToTransactionsMenu();
+			break;
 		case enTransactionMenuOptions::eMainMenu:
 			break;
 
@@ -79,11 +87,12 @@ public:
 		cout << setw(37) << left << "" << "[2] Withraw.\n";
 		cout << setw(37) << left << "" << "[3] Total Balances.\n";
 		cout << setw(37) << left << "" << "[4] Transfer.\n";
-		cout << setw(37) << left << "" << "[5] Main Menu.\n";
+		cout << setw(37) << left << "" << "[5] Transfer Log.\n";
+		cout << setw(37) << left << "" << "[6] Main Menu.\n";
 		cout << setw(32) << left << "" << "================================================\n";
-		cout << setw(32) << left << "" << "Choose what do you want to do [1 to 5]: ";
+		cout << setw(32) << left << "" << "Choose what do you want to do [1 to 6]: ";
 
-		_PerformTransactionMenu((enTransactionMenuOptions) clsInputValidate::ReadShortNumberBetween(1,4));
+		_PerformTransactionMenu((enTransactionMenuOptions) clsInputValidate::ReadShortNumberBetween(1,6));
 	}
 
 };

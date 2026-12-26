@@ -6,6 +6,7 @@
 #include "F:\Documents\MyCodingJourney\Courses\11 - OOP as it Should Be (Applications)\Project 2 Input and Validation Library\clsInputValidate.h"
 #include "F:\Documents\MyCodingJourney\Courses\10 - OOP as it Should Be (Concepts)\17 - Projects\P02 - Date Library Project\clsDate.h"
 
+
 class clsBankClient : public clsPerson
 {
 private:
@@ -150,6 +151,24 @@ private:
 
 			MyFile.close();
 		}
+	}
+	struct stTransferRecord;
+	static struct stTransferRecord _ConvertTransferLogLineToRecord(string Line)
+	{
+		vector <string> vRecord = clsString::vSplitString(Line, "#//#");
+		
+		stTransferRecord stRecord;
+		stRecord.Date = vRecord[0];
+		stRecord.SourceAccount = vRecord[1];
+		stRecord.DestinationAccount = vRecord[2];
+		stRecord.Amount = stod(vRecord[3]);
+		stRecord.SourceBalance = stod(vRecord[4]);
+		stRecord.DestinationBalance = stod(vRecord[5]);
+		stRecord.Username = vRecord[6];
+		
+		return stRecord;
+
+	
 	}
 
 public:
@@ -372,5 +391,34 @@ public:
 		return true;
 	}
 
+
+	struct stTransferRecord
+	{
+		string Date,
+			SourceAccount,
+			DestinationAccount,
+			Username;
+		double Amount,
+			SourceBalance,
+			DestinationBalance;
+	};
+
+	static vector <stTransferRecord> GetTransferLogList()
+	{
+		vector <stTransferRecord>  vRecord;
+		
+		fstream MyFile("TransactionsLog.txt", ios::in);
+
+		if (MyFile.is_open())
+		{
+			string Line = "";
+			while (getline(MyFile, Line))
+				vRecord.push_back(_ConvertTransferLogLineToRecord(Line));
+			
+			MyFile.close();
+		}
+
+		return vRecord;
+	}
 	
 };
