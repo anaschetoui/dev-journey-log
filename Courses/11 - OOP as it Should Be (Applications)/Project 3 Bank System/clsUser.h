@@ -4,6 +4,7 @@
 #include "F://Documents/MyCodingJourney/Courses/10 - OOP as it Should Be (Concepts)/17 - Projects/P01 - String Library Project/clsString.h"
 #include <fstream>
 #include "F:/Documents/MyCodingJourney/Courses/10 - OOP as it Should Be (Concepts)/17 - Projects/P02 - Date Library Project/clsDate.h"
+#include "F:/Documents/MyCodingJourney/Courses/11 - OOP as it Should Be (Applications)/Project 1 Utility Library/clsUtil.h"
 
 class clsUser : public clsPerson
 {
@@ -58,7 +59,7 @@ private:
 		return User.FirstName + Seperator + User.LastName + Seperator +
 			User.Email + Seperator + User.Phone + Seperator +
 			User.UserName + Seperator +
-			User.Password + Seperator + to_string(User.Permissions);
+			clsUtil::EncryptText(User.Password,373) + Seperator + to_string(User.Permissions);
 	}
 
 
@@ -68,7 +69,7 @@ private:
 		vector <string> vUsers = clsString::vSplitString(Line, Separator);
 
 		return clsUser(enMode::UpdateMode, vUsers[0], vUsers[1], vUsers[2], vUsers[3],
-			vUsers[4], vUsers[5], stoi(vUsers[6]));
+			vUsers[4], clsUtil::DecryptText(vUsers[5],373), stoi(vUsers[6]));
 	}
 
 	static void _SaveUsersDataToFile(vector <clsUser> vUSers)
