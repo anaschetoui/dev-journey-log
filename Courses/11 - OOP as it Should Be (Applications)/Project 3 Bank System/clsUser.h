@@ -132,7 +132,7 @@ private:
 
 		return clsDate::GetSystemTime() + Seperator +
 			UserName + Seperator +
-			Password + Seperator +
+			clsUtil::EncryptText(Password,373)+Seperator +
 			to_string(Permissions);
 	}
 
@@ -146,7 +146,7 @@ private:
 
 		 vRecordLog.Time = vRecord[0];
 		 vRecordLog.Username = vRecord[1];
-		 vRecordLog.Password = vRecord[2];
+		 vRecordLog.Password = clsUtil::DecryptText(vRecord[2],373);
 		 vRecordLog.Permissions = stoi(vRecord[3]);
 
 		 return vRecordLog;
