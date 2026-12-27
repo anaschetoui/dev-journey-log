@@ -1,10 +1,11 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include "clsInterfaceCommunication.h"
 using namespace std;
 
 
-class clsPerson
+class clsPerson : public clsInterfaceCommunication
 {
 private:
 	string _FirstName = "";
@@ -81,6 +82,21 @@ public:
 		cout << "Last  Name: " << _LastName << '\n';
 		cout << "Email     : " << _Email << '\n';
 		cout << "Phone     : " << _Phone << '\n';
+	}
+
+	void SendSMS(string Title, string Message)
+	{
+
+	}
+
+	void SendEmail(string Title, string Body)
+	{
+
+	}
+
+	void SendFax(string Title, string Body)
+	{
+
 	}
 };
 
