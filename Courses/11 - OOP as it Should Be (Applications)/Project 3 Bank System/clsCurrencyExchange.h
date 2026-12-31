@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include "clsScreen.h"
+#include "clsCurrenciesListScreen.h"
 
 class clsCurrencyExchange : protected clsScreen
 {
@@ -13,6 +14,11 @@ class clsCurrencyExchange : protected clsScreen
 		eMainMenu = 5
 
 	};
+
+	static void _ShowCurrenciesListScreen()
+	{
+		clsCurrenciesListScreen::ShowCurrenciesListScreen();
+	}
 
 	static void _GoBackToCurrencyExchangeMenu()
 	{
@@ -28,7 +34,7 @@ class clsCurrencyExchange : protected clsScreen
 		{
 		case enCurrencyExchangeMenuOptions::eList:
 			system("CLS");
-			cout << setw(50) << left << "" << "Coming Soon...\n";
+			_ShowCurrenciesListScreen();
 			_GoBackToCurrencyExchangeMenu();
 			break;
 		case enCurrencyExchangeMenuOptions::eFind:
