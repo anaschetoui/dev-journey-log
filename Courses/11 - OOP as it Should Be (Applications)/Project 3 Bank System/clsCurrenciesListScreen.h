@@ -25,28 +25,25 @@ public:
 		_DrawScreenHeader("Currencies List Screen", SubHeader);
 		
 		
-		if(vCurrency.size()>0)
-		{
+		
 			cout << "\n\t\t------------------------------------------------------------------------------------------------------\n";
-			cout << "\t\t" <<
-				"| " << left << setw(30) << "Country" <<
-				"| " << left << setw(8) << "Code" <<
-				"| " << left << setw(45) << "Name" <<
-				"| " << left << setw(10) << "Rate(1$) " << "|";
-			cout << "\n\t\t------------------------------------------------------------------------------------------------------";
+			
 
-			for (clsCurrency& C : vCurrency)
-				_PrintCurrencyLine(C);
-
-			cout << "\n\t\t------------------------------------------------------------------------------------------------------\n";
-		}
-		else
-		{
-			cout << "\t\t\t\t" <<
-				"| " "      No Currencies Available In the System!\t     " << "|\n";
-			cout << "\t\t\t\t------------------------------------------------------\n";
-		}
-
+			if (vCurrency.size() > 0)
+			{
+				cout << "\t\t" <<
+					"| " << left << setw(30) << "Country" <<
+					"| " << left << setw(8) << "Code" <<
+					"| " << left << setw(45) << "Name" <<
+					"| " << left << setw(10) << "Rate(1$) " << "|";
+				cout << "\n\t\t------------------------------------------------------------------------------------------------------";
+				for (clsCurrency& C : vCurrency)
+					_PrintCurrencyLine(C);
+			}
+			else
+				cout << "\t\t|\t\t\t    No Currencies Available In the System!  \t\t\t\t\t|";
+		
+	cout << "\n\t\t------------------------------------------------------------------------------------------------------\n";
 
 	
 	}
