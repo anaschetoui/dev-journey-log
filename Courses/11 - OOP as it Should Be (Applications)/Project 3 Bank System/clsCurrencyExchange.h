@@ -2,6 +2,7 @@
 #include <iostream>
 #include "clsScreen.h"
 #include "clsCurrenciesListScreen.h"
+#include "clsFindCurrencyScreen.h"
 
 class clsCurrencyExchange : protected clsScreen
 {
@@ -18,6 +19,10 @@ class clsCurrencyExchange : protected clsScreen
 	static void _ShowCurrenciesListScreen()
 	{
 		clsCurrenciesListScreen::ShowCurrenciesListScreen();
+	}
+	static void _ShowFindCurrencyScreen()
+	{
+		clsFindCurrencyScreen::ShowFindCurrencyScreen();
 	}
 
 	static void _GoBackToCurrencyExchangeMenu()
@@ -39,7 +44,7 @@ class clsCurrencyExchange : protected clsScreen
 			break;
 		case enCurrencyExchangeMenuOptions::eFind:
 			system("CLS");
-			cout << setw(40) << left << "" << "Coming Soon...\n";
+			_ShowFindCurrencyScreen();
 			_GoBackToCurrencyExchangeMenu();
 			break;
 		case enCurrencyExchangeMenuOptions::eUpdate:
