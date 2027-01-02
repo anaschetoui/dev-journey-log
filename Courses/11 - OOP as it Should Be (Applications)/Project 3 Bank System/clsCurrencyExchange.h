@@ -4,6 +4,7 @@
 #include "clsCurrenciesListScreen.h"
 #include "clsFindCurrencyScreen.h"
 #include "clsUpdateCurrencyScreen.h"
+#include "clsCurrencyCalculatorScreen.h"
 
 class clsCurrencyExchange : protected clsScreen
 {
@@ -26,11 +27,16 @@ class clsCurrencyExchange : protected clsScreen
 		clsFindCurrencyScreen::ShowFindCurrencyScreen();
 	}
 
-	static void _ShowUpdateCurrencyMenu()
+	static void _ShowUpdateCurrencyScreen()
 	{
 		clsUpdateCurrencyScreen::ShowUpdateCurrencyScreen();
 	}
 
+	static void _ShowCurrencyCalculatorScreen()
+	{
+		clsCurrencyCalculatorScreen::ShowCurrencyCalculatorScreen();
+	}
+	
 	static void _GoBackToCurrencyExchangeMenu()
 	{
 		cout << "\n" << setw(30) << "" << "Press Any Button to Go Back to Currency Exchange Menu....";
@@ -55,12 +61,12 @@ class clsCurrencyExchange : protected clsScreen
 			break;
 		case enCurrencyExchangeMenuOptions::eUpdate:
 			system("CLS");
-			_ShowUpdateCurrencyMenu();
+			_ShowUpdateCurrencyScreen();
 			_GoBackToCurrencyExchangeMenu();
 			break;
 		case enCurrencyExchangeMenuOptions::eCurrencyCalculator:
 			system("CLS");
-			cout << setw(50) << left << "" << "Coming Soon...\n";
+			_ShowCurrencyCalculatorScreen();
 			_GoBackToCurrencyExchangeMenu();
 			break;
 		case enCurrencyExchangeMenuOptions::eMainMenu:

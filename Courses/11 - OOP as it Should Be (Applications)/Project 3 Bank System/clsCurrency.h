@@ -214,5 +214,20 @@ public :
 		return _LoadCurrencysDataFromFile();
 	}
 
+	double ConvertToUSD(double Amount)
+	{
+		return Amount / Rate;
+	}
+
+	double ConvertToOtherCurrency(double Amount, clsCurrency Currency2)
+	{
+		double USDAmount = ConvertToUSD(Amount);
+
+		if (Currency2.CurrencyCode == "USD")
+			return USDAmount;
+
+		return USDAmount * Currency2.Rate;
+	}
+
 };
 
